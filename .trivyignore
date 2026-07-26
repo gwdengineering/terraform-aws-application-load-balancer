@@ -1,0 +1,7 @@
+# AVD-AWS-0053: "Load balancer is exposed publicly."
+#
+# Whether the balancer is internet-facing is the caller's decision, made
+# through var.internal. A reusable module cannot make it, and hardcoding
+# internal = true would make the module unusable for the public case it
+# exists to serve. The consuming stack is where this rule belongs.
+AVD-AWS-0053
