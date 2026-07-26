@@ -1,4 +1,4 @@
-# trivy:ignore:AVD-AWS-0053 whether the balancer is internet-facing is the
+#trivy:ignore:AVD-AWS-0053 whether the balancer is internet-facing is the
 # caller's decision, expressed through var.internal. A reusable module cannot
 # make it, and forcing internal = true here would make the module unusable for
 # the public case it exists to serve.
