@@ -1,3 +1,7 @@
+# trivy:ignore:AVD-AWS-0053 whether the balancer is internet-facing is the
+# caller's decision, expressed through var.internal. A reusable module cannot
+# make it, and forcing internal = true here would make the module unusable for
+# the public case it exists to serve.
 resource "aws_lb" "this" {
   name = var.name
 
@@ -10,6 +14,10 @@ resource "aws_lb" "this" {
   client_keep_alive          = var.timeout.keep_alive
   enable_http2               = var.enable_http2
   enable_deletion_protection = var.deletion_protection
+
+  # AVD-AWS-0052: reject requests with malformed headers rather than passing
+  # them to targets, where handling differs between implementations.
+  drop_invalid_header_fields = true
 
   tags = merge(
     local.default_tags,
