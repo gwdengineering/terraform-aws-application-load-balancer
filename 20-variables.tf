@@ -2,11 +2,12 @@ variable "name" {
   description = "Name of the load balancer"
   type        = string
 
+  nullable = false
+
   validation {
     condition     = length(var.name) >= 2 && length(var.name) <= 32
-    error_message = "name must be 2-32 characters"
+    error_message = "name must be between 2 and 32 characters."
   }
-  nullable = false
 }
 
 variable "subnet_ids" {
@@ -52,16 +53,17 @@ variable "timeout" {
 
   default = {}
 
+  nullable = false
+
   validation {
     condition     = var.timeout.idle >= 1 && var.timeout.idle <= 4000
-    error_message = "timeout.idle must be 1-4000 seconds"
+    error_message = "timeout.idle must be between 1 and 4000 seconds."
   }
 
   validation {
     condition     = var.timeout.keep_alive >= 60 && var.timeout.keep_alive <= 604800
-    error_message = "timeout.keep_alive must be 60-604800 seconds"
+    error_message = "timeout.keep_alive must be between 60 and 604800 seconds."
   }
-  nullable = false
 }
 
 variable "listener_http" {
@@ -95,12 +97,12 @@ variable "listener_https" {
 
   validation {
     condition     = var.listener_https.enable == false || (var.listener_https.enable && var.listener_https.certificate_arn != null && length(var.listener_https.certificate_arn) > 0)
-    error_message = "listener_https.certificate_arn must be set when listener_https is enabled"
+    error_message = "listener_https.certificate_arn must be set when listener_https is enabled."
   }
 
   validation {
     condition     = var.listener_https.enable == false || (var.listener_https.enable && var.listener_https.target_group_arn != null && length(var.listener_https.target_group_arn) > 0)
-    error_message = "listener_https.target_group_arn must be set when listener_https is enabled"
+    error_message = "listener_https.target_group_arn must be set when listener_https is enabled."
   }
 }
 
