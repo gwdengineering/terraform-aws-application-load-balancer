@@ -8,7 +8,7 @@ group. Target groups themselves are created elsewhere.
 
 ```hcl
 module "public_alb" {
-  source = "git::https://gitlab.com/dalziel-engineering/automation/iac/modules/aws-application-load-balancer.git?ref=v0.1.0"
+  source = "git::https://gitlab.com/dalziel-engineering/automation/iac/modules/aws-application-load-balancer.git?ref=v0.2.0"
 
   name               = "platform-public"
   subnet_ids         = ["subnet-0123456789abcdef0", "subnet-0123456789abcdef1"]
@@ -29,7 +29,7 @@ Internal, with HTTP disabled and a longer idle timeout:
 
 ```hcl
 module "internal_alb" {
-  source = "git::https://gitlab.com/dalziel-engineering/automation/iac/modules/aws-application-load-balancer.git?ref=v0.1.0"
+  source = "git::https://gitlab.com/dalziel-engineering/automation/iac/modules/aws-application-load-balancer.git?ref=v0.2.0"
 
   name               = "platform-internal"
   subnet_ids         = ["subnet-0123456789abcdef2", "subnet-0123456789abcdef3"]
