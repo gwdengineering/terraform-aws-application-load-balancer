@@ -18,6 +18,7 @@ resource "aws_lb" "this" {
   tags = merge(
     local.default_tags,
     {
+      Name          = var.name
       resource-type = "network-lb"
     },
     var.additional_tags
@@ -45,6 +46,7 @@ resource "aws_lb_listener" "http" {
   tags = merge(
     local.default_tags,
     {
+      Name              = format("%s-http", var.name)
       resource-type     = "network-lb-listener"
       listener-protocol = "http"
     },
@@ -72,6 +74,7 @@ resource "aws_lb_listener" "https" {
   tags = merge(
     local.default_tags,
     {
+      Name              = format("%s-https", var.name)
       resource-type     = "network-lb-listener"
       listener-protocol = "https"
     },
